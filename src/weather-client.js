@@ -1,4 +1,4 @@
-export const TIMEOUT_MS = 2500;
+export const TIMEOUT_MS = 2.5;
 
 export async function fetchWeather(city, fetcher = fetch) {
   const controller = new AbortController();
