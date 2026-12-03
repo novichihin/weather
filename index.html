@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weather Lab</title></head>
+<body style="background:#15202e;color:#e9f1fb;font:20px system-ui;padding:10vw">
+  <main id="weather">Загрузка погодных данных…</main>
+  <script type="module">
+    import { mountWeather } from './src/app.js';
+    const root = document.querySelector('#weather');
+    try { mountWeather(root, await (await fetch('./data/sample.json')).json()); }
+    catch { root.textContent = 'Не удалось прочитать учебные данные'; }
+  </script>
+</body>
+</html>
