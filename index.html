@@ -3,11 +3,20 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Weather Lab</title></head>
 <body style="background:#15202e;color:#e9f1fb;font:20px system-ui;padding:10vw">
   <main id="weather">Загрузка погодных данных…</main>
+  <p id="updated-at" hidden style="margin-top:0.5em;font-size:16px;opacity:0.75"></p>
   <script type="module">
     import { mountWeather } from './src/app.js';
+    import { showUpdatedAt } from './src/updated-at.js';
     const root = document.querySelector('#weather');
-    try { mountWeather(root, await (await fetch('./data/sample.json')).json()); }
-    catch { root.textContent = 'Не удалось прочитать учебные данные'; }
+    const updatedAt = document.querySelector('#updated-at');
+    try {
+      const response = await fetch('./data/sample.json');
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      mountWeather(root, await response.json());
+      showUpdatedAt(updatedAt, new Date());
+    } catch {
+      root.textContent = 'Не удалось прочитать учебные данные';
+    }
   </script>
 </body>
 </html>
